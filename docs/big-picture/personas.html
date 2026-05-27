@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoguMogu ペルソナ</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.75; color: #172026; max-width: 960px; margin: 0 auto; padding: 40px 20px; background: #f8faf7; }
+    h1, h2 { color: #12312f; }
+    section { background: #fff; border: 1px solid #d7e2dc; padding: 18px 20px; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #d7e2dc; padding: 10px 12px; vertical-align: top; }
+    th { background: #eaf2ee; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>MoguMogu ペルソナ</h1>
+  <p>プロダクト設計で優先する利用者像。検索行動は CMS 側の personas-seo.html に分離する。</p>
+
+  <section>
+    <h2>ペルソナ A: 外出が多いメダカ飼育者</h2>
+    <ul>
+      <li><strong>背景:</strong> メダカを数鉢から数水槽で飼育。旅行や仕事で餌やりの時間が不規則になる。</li>
+      <li><strong>抱える課題:</strong> 市販フィーダーは量が多すぎる、詰まりや出過ぎが不安。</li>
+      <li><strong>トリガー:</strong> 旅行前、夏場、稚魚が増えた時期に自動化したい。</li>
+      <li><strong>ジョブ:</strong> 家にいなくても、少量を安全に与えたい。</li>
+      <li><strong>不安:</strong> 故障時に大量に餌が出ること、水質悪化、屋外の湿気。</li>
+      <li><strong>刺さるメッセージ:</strong> 出すことより、出しすぎないことを重視した給餌ロボット。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>ペルソナ B: IoT/自作が好きなアクアリウム hobbyist</h2>
+    <ul>
+      <li><strong>背景:</strong> ESP32、3D プリンタ、Home Assistant などに興味がある。</li>
+      <li><strong>抱える課題:</strong> 市販品は拡張しにくく、ログや通知も物足りない。</li>
+      <li><strong>トリガー:</strong> 自分の水槽に合わせて給餌量や通知を調整したい。</li>
+      <li><strong>ジョブ:</strong> カメラ・センサー・モーターを組み合わせた実用的な自作機を作りたい。</li>
+      <li><strong>不安:</strong> 機構設計、湿気対策、電源周りで失敗したくない。</li>
+      <li><strong>刺さるメッセージ:</strong> ESP32 で作れる、メダカ向けの実用スマートフィーダー。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>ペルソナ C: 小規模に増やしているメダカ育成者</h2>
+    <ul>
+      <li><strong>背景:</strong> 成魚・稚魚・屋外容器など複数環境を管理している。</li>
+      <li><strong>抱える課題:</strong> 手作業の餌やりが増え、量のばらつきが出る。</li>
+      <li><strong>トリガー:</strong> 繁殖期や稚魚管理で、少量多回を安定させたい。</li>
+      <li><strong>ジョブ:</strong> 水槽ごとの給餌履歴を残し、失敗を減らしたい。</li>
+      <li><strong>不安:</strong> 稚魚用パウダー餌の固着、容器ごとの調整負荷。</li>
+      <li><strong>刺さるメッセージ:</strong> 少量多回と給餌ログで、メダカ育成の手間を減らす。</li>
+    </ul>
+  </section>
+
+  <h2>ペルソナマトリクス</h2>
+  <table>
+    <thead>
+      <tr><th>ペルソナ</th><th>優先度</th><th>リーチ手段</th><th>KPI 寄与</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>外出が多いメダカ飼育者</td><td>高</td><td>検索、YouTube、メダカ飼育コミュニティ</td><td>連続運用水槽数</td></tr>
+      <tr><td>IoT/自作 hobbyist</td><td>高</td><td>GitHub、ブログ、Home Assistant/ESP32 文脈</td><td>試作数、Issue/PR</td></tr>
+      <tr><td>小規模メダカ育成者</td><td>中</td><td>メダカブログ、SNS、繁殖ノウハウ記事</td><td>複数台運用、給餌ログ活用</td></tr>
+    </tbody>
+  </table>
+
+  <p><small>最終更新: 2026-05-27</small></p>
+</body>
+</html>
+

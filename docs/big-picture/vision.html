@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoguMogu ビジョン</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.75; color: #172026; max-width: 960px; margin: 0 auto; padding: 40px 20px; background: #f8faf7; }
+    h1, h2 { line-height: 1.25; color: #12312f; }
+    h1 { font-size: 2.1rem; margin-bottom: 0.25rem; }
+    h2 { margin-top: 2.25rem; border-bottom: 1px solid #d7e2dc; padding-bottom: 0.35rem; }
+    .lead { font-size: 1.08rem; color: #42524d; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #d7e2dc; padding: 10px 12px; vertical-align: top; }
+    th { background: #eaf2ee; text-align: left; }
+    .note { background: #edf7f2; border-left: 4px solid #2f8f6b; padding: 12px 16px; }
+  </style>
+</head>
+<body>
+  <h1>MoguMogu ビジョン</h1>
+  <p class="lead">メダカの餌やりと見守りを、安全な少量給餌と観察ログで支える小型スマートロボット。</p>
+
+  <h2>本質的価値</h2>
+  <p>MoguMogu は、単なる自動餌やり機ではなく、メダカにとって危険な過給餌を避けながら、日々の世話を続けやすくする見守り付き給餌ロボットである。初期版では「空腹を完全自動判定する」よりも、定刻・水温・残餌・餌残量を組み合わせて安全側に制御する。</p>
+
+  <h2>ターゲット</h2>
+  <p>主なターゲットは、屋内外でメダカを飼っており、旅行・外出・多忙な日でも餌やりの不安を減らしたい個人飼育者。特に、市販フィーダーの給餌量のばらつきや、食べ残しによる水質悪化を気にしている人に向ける。</p>
+
+  <h2>コア機能（MVP）</h2>
+  <ul>
+    <li>手動給餌ボタンと 1 日 1〜2 回の定刻給餌</li>
+    <li>ESP32-S3 CAM による給餌前後の水面確認</li>
+    <li>水温に応じた給餌停止・減量ルール</li>
+    <li>餌残量またはモーター動作の異常通知</li>
+    <li>給餌量キャリブレーションと 1 日上限設定</li>
+  </ul>
+
+  <h2>差別化軸</h2>
+  <table>
+    <thead>
+      <tr><th>軸</th><th>MoguMogu</th><th>一般的な選択肢</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>安全性</td><td>水温・上限・給餌後チェックで過給餌を避ける</td><td>時間になると一定量を出すだけ</td></tr>
+      <tr><td>観察性</td><td>カメラで給餌前後を確認しログ化する</td><td>実際に出たか、食べ残したか分かりにくい</td></tr>
+      <tr><td>対象最適化</td><td>メダカの少量多回・水質リスクを前提に設計する</td><td>熱帯魚・大型魚向けの汎用設計</td></tr>
+      <tr><td>拡張性</td><td>ESP32/ESPHome/Home Assistant でローカル連携しやすい</td><td>専用アプリやクラウド依存になりやすい</td></tr>
+    </tbody>
+  </table>
+
+  <h2>KPI</h2>
+  <ul>
+    <li><strong>北極星:</strong> 30 日間、手戻りなしで安全に給餌できた水槽数</li>
+    <li><strong>補助:</strong> 給餌失敗通知の正検知率</li>
+    <li><strong>補助:</strong> 1 回あたり給餌量のばらつき</li>
+    <li><strong>補助:</strong> 給餌後の食べ残し発生率</li>
+  </ul>
+
+  <h2>マイルストーン</h2>
+  <table>
+    <thead>
+      <tr><th>バージョン</th><th>目標</th><th>想定時期</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>v0.1</td><td>手動給餌・定刻給餌・カメラ確認の卓上試作</td><td>初期</td></tr>
+      <tr><td>v0.2</td><td>水槽横で 7 日間連続運用し、詰まりと給餌量を検証</td><td>試作後</td></tr>
+      <tr><td>v0.3</td><td>水温連動・残量通知・給餌ログを追加</td><td>安定後</td></tr>
+      <tr><td>v1.0</td><td>筐体・防湿・清掃性を含む実運用版</td><td>検証完了後</td></tr>
+    </tbody>
+  </table>
+
+  <h2>不変原則</h2>
+  <div class="note">
+    <ul>
+      <li>空腹判定よりも、過給餌を避ける安全設計を優先する。</li>
+      <li>メダカの小さな餌と水質悪化リスクを前提にする。</li>
+      <li>クラウド依存を必須にせず、ローカルで給餌を継続できる。</li>
+      <li>機構は清掃しやすく、湿気で固着しにくい構造を優先する。</li>
+    </ul>
+  </div>
+
+  <h2>関連リソース</h2>
+  <ul>
+    <li>リポジトリ: <a href="https://github.com/noricha-vr/mogu-mogu">noricha-vr/mogu-mogu</a></li>
+    <li>ペルソナ: <a href="personas.html">personas.html</a></li>
+    <li>競合分析: <a href="competitors.html">competitors.html</a></li>
+  </ul>
+
+  <p><small>最終更新: 2026-05-27</small></p>
+</body>
+</html>
+

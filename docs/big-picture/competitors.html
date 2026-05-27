@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoguMogu 競合分析</title>
+  <style>
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.75; color: #172026; max-width: 960px; margin: 0 auto; padding: 40px 20px; background: #f8faf7; }
+    h1, h2 { color: #12312f; }
+    section { background: #fff; border: 1px solid #d7e2dc; padding: 18px 20px; margin: 18px 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #d7e2dc; padding: 10px 12px; vertical-align: top; }
+    th { background: #eaf2ee; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>MoguMogu 競合分析</h1>
+  <p>初期段階の比較対象は、汎用自動給餌器、市販スマートフィーダー、DIY ESP32/ESPHome 事例、研究寄りの画像認識給餌に分ける。</p>
+
+  <section>
+    <h2>競合 1: 市販の水槽用自動給餌器</h2>
+    <ul>
+      <li><strong>概要:</strong> タイマーと回転ドラムで一定量の餌を出す一般的な製品。</li>
+      <li><strong>強み:</strong> 安価、すぐ使える、電池駆動。</li>
+      <li><strong>弱み:</strong> 少量制御・詰まり検知・残餌確認・ログが弱い。</li>
+      <li><strong>差別化:</strong> MoguMogu はメダカ向けに出しすぎ防止と見守りを重視する。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>競合 2: スマートペットフィーダー</h2>
+    <ul>
+      <li><strong>概要:</strong> カメラやアプリを持つ犬猫向け給餌器。</li>
+      <li><strong>強み:</strong> アプリ体験、通知、カメラ品質。</li>
+      <li><strong>弱み:</strong> 水槽・粉餌・湿気・微量給餌には不向き。</li>
+      <li><strong>差別化:</strong> MoguMogu は水槽周辺の湿気と小粒/粉餌を前提に機構を設計する。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>競合 3: DIY ESP32/ESPHome フィーダー</h2>
+    <ul>
+      <li><strong>概要:</strong> ESP32 とサーボ/ステッパーで自作するフィーダー事例。</li>
+      <li><strong>強み:</strong> 安価、拡張しやすい、Home Assistant 連携しやすい。</li>
+      <li><strong>弱み:</strong> メダカ向けの給餌量・防湿・残餌設計が体系化されていない。</li>
+      <li><strong>差別化:</strong> MoguMogu は設計思想、キャリブレーション、検証ログまで含むプロジェクトにする。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>競合 4: 画像認識・研究型の適応給餌</h2>
+    <ul>
+      <li><strong>概要:</strong> 魚の行動、餌粒、波紋、音響などを解析して給餌量を決める方式。</li>
+      <li><strong>強み:</strong> 理想的には魚の食欲に合わせた精密給餌が可能。</li>
+      <li><strong>弱み:</strong> 水面反射、照明、魚種差、計算資源で家庭用初号機には重い。</li>
+      <li><strong>差別化:</strong> MoguMogu は研究要素を段階導入し、初期は安全なルール制御を優先する。</li>
+    </ul>
+  </section>
+
+  <h2>差別化サマリ</h2>
+  <table>
+    <thead>
+      <tr><th>軸</th><th>MoguMogu</th><th>市販水槽フィーダー</th><th>スマートペットフィーダー</th><th>DIY 事例</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>メダカ適合</td><td>高</td><td>中</td><td>低</td><td>設計次第</td></tr>
+      <tr><td>微量制御</td><td>高を目指す</td><td>低〜中</td><td>低</td><td>中</td></tr>
+      <tr><td>見守り</td><td>カメラとログ</td><td>弱い</td><td>強いが水槽向けでない</td><td>設計次第</td></tr>
+      <tr><td>安全停止</td><td>水温・上限・異常通知</td><td>弱い</td><td>中</td><td>設計次第</td></tr>
+      <tr><td>拡張性</td><td>高</td><td>低</td><td>低〜中</td><td>高</td></tr>
+    </tbody>
+  </table>
+
+  <h2>「なぜうちを選ぶか」の答え</h2>
+  <p>メダカの餌やりで一番怖いのは「出ないこと」だけでなく「出すぎて水を悪くすること」。MoguMogu は、給餌量を増やすよりも安全に抑える設計と、カメラ・ログで確認できる安心感を提供する。</p>
+
+  <p><small>最終更新: 2026-05-27</small></p>
+</body>
+</html>
+
